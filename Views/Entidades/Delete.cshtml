@@ -1,0 +1,40 @@
+﻿@model NDD.Models.Entidade;
+
+@{
+    string Tipo = "";
+    string CaracteristicaEsp = "";
+    string ValorCaracteristica = "";
+    string RamoAtuacao = "";
+
+    if (Model is NDD.Models.TerceiroSetor terceiroSetor)
+    {
+        Tipo = "TerceiroSetor";
+        CaracteristicaEsp = "Plano de Pagamento";
+        ValorCaracteristica = terceiroSetor.Nome.ToString();
+    }
+    else if (Model is NDD.Models.Empresa empresa)
+    {
+        CaracteristicaEsp = "Empresa";
+        ValorCaracteristica = empresa.ISS.ToString();
+        RamoAtuacao = empresa.RamoAtuacao;
+        Tipo = "Empresa";
+    }
+}
+
+<h3>Deseja realmente excluir esta Instituição?</h3>
+<div>
+    <p><strong>CNPJ:</strong> @Model.CNPJ</p>
+    <p><strong>Razão Social:</strong> @Model.RazaoSocial</p>
+    <p><strong>@CaracteristicaEsp:</strong> @ValorCaracteristica</p>
+    @if (Tipo == "Empresa")
+    {
+        <p><strong>Ramo de Atuação:</strong> @RamoAtuacao</p>
+    }
+</div>
+
+<form asp-action="Delete" >
+    <input type="hidden" name="id" value="@Model.Id" /> 
+    <input type="hidden" name="tipo" value="@(Model is NDD.Models.Entidade ? "Empresa" : "TerceiroSetor")" /> 
+    <button type="submit" class="btn btn-danger">Sim, Excluir</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

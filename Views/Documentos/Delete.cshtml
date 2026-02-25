@@ -1,0 +1,39 @@
+﻿@model NDD.Models.Documento
+
+@{
+    string Tipo = "";
+    string LabelEspecífico = "";
+    string ValorEspecífico = "";
+
+    if (Model is NDD.Models.DocumentoTemp temp)
+    {
+        Tipo = "Temporario";
+        LabelEspecífico = "Tempo de Armazenamento";
+        ValorEspecífico = temp.TempoArmazenamento.ToString() + " anos";
+    }
+    else if (Model is NDD.Models.DocumentoDef def)
+    {
+        Tipo = "Definitivo";
+        LabelEspecífico = "Formato do Arquivo";
+        ValorEspecífico = def.TipoArquivo.ToString();
+    }
+}
+
+<h3>Deseja realmente excluir este documento?</h3>
+
+<div>
+    <p><strong>Nome:</strong> @Model.Nome</p>
+    <p><strong>Categoria:</strong> @Model.TipoDocumento</p>
+    <p><strong>@LabelEspecífico:</strong> @ValorEspecífico</p>
+    <p><strong>Data de Criação:</strong> @Model.DataCriacao.ToShortDateString()</p>
+    <p><strong>Caminho:</strong> <code>@Model.Caminho</code></p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <input type="hidden" name="tipo" value="@Tipo" />
+
+    <button type="submit" class="btn btn-danger">Sim, Excluir</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

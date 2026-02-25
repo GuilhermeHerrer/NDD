@@ -1,0 +1,67 @@
+﻿@model (IEnumerable<NDD.Models.Cliente> Clientes, IEnumerable<NDD.Models.Gestor> Gestores );
+
+<h1>Lista de Clientes</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Clientes.First().Nome)
+            </th>
+             <th>
+                @Html.DisplayNameFor(model => model.Clientes.First().Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Clientes.First().PlanoPagamento)
+            </th>
+            <th> Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cliente in Model.Clientes)
+        {
+            <tr>
+                <td>@cliente.Nome</td>
+                <td>@cliente.Email</td>
+                <td>@cliente.PlanoPagamento</td>
+                <td>
+                    <a asp-action="EditarCliente" asp-route-id="@cliente.Id" class="btn btn-sm btn-warning">Editar Cliente</a>
+                    <a asp-action="Delete" asp-route-id="@cliente.Id" asp-route-tipo="Cliente" class="btn btn-sm btn-warning">Excluir Cliente</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h1>Lista de Gestores</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Gestores.First().Nome)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gestores.First().Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gestores.First().Cargo)
+            </th>
+            <th> Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var gestor in Model.Gestores)
+        {
+            <tr>
+                <td>@gestor.Nome</td>
+                <td>@gestor.Email</td>
+                <td>@gestor.Cargo</td>
+                <td>
+                    <a asp-action="EditarGestor" asp-route-id="@gestor.Id" class="btn btn-sm btn-warning">Editar Gestor</a>
+                    <a asp-action="Delete" asp-route-id="@gestor.Id" asp-route-tipo="Gestor" class="btn btn-sm btn-warning">Excluir Gestor</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

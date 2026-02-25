@@ -1,0 +1,59 @@
+﻿@model (IEnumerable<NDD.Models.DocumentoTemp> Temporarios, IEnumerable<NDD.Models.DocumentoDef> Definitivos)
+
+<h1>Lista de Documentos Temporários</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Tipo Doc.</th>
+            <th>Criado em</th>
+            <th>Tempo Armazenamento</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doc in Model.Temporarios)
+        {
+            <tr>
+                <td>@doc.Nome</td>
+                <td>@doc.TipoDocumento</td>
+                <td>@doc.DataCriacao.ToShortDateString()</td>
+                <td>@doc.TempoArmazenamento anos</td>
+                <td>
+                    <a asp-action="EditarTemp" asp-route-id="@doc.Id" class="btn btn-sm btn-warning">Editar Documento</a>
+                    <a asp-action="Delete" asp-route-id="@doc.Id" asp-route-tipo="Temporario" class="btn btn-sm btn-warning">Excluir Documento</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h1>Lista de Documentos Definitivos</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Tipo Doc.</th>
+            <th>Criado em</th>
+            <th>Tipo Arquivo</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doc in Model.Definitivos)
+        {
+            <tr>
+                <td>@doc.Nome</td>
+                <td>@doc.TipoDocumento</td>
+                <td>@doc.DataCriacao.ToShortDateString()</td>
+                <td>@doc.TipoArquivo</td>
+                <td>
+                    <a asp-action="EditarDef" asp-route-id="@doc.Id" class="btn btn-sm btn-warning">Editar Documento</a>
+                    <a asp-action="Delete" asp-route-id="@doc.Id" asp-route-tipo="Definitivo" class="btn btn-sm btn-warning">Excluir Documento</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

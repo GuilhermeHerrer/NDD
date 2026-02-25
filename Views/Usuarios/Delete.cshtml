@@ -1,0 +1,40 @@
+﻿@model NDD.Models.Usuario;
+
+@{
+    string Tipo = "";
+    string CaracteristicaEsp = "";
+    string ValorCaracteristica = "";
+    string Empresa = "";
+
+    if (Model is NDD.Models.Cliente cliente)
+    {
+        Tipo = "Cliente";
+        CaracteristicaEsp = "Plano de Pagamento";
+        ValorCaracteristica = cliente.PlanoPagamento.ToString();
+    }
+    else if (Model is NDD.Models.Gestor gestor)
+    {
+        CaracteristicaEsp = "Cargo";
+        ValorCaracteristica = gestor.Cargo.ToString();
+        Empresa = gestor.Empresa;
+        Tipo = "Gestor";
+    }
+}
+
+<h3>Deseja realmente excluir este usuário?</h3>
+<div>
+    <p><strong>Nome:</strong> @Model.Nome</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>@CaracteristicaEsp:</strong> @ValorCaracteristica</p>
+    @if (Tipo == "Gestor")
+    {
+        <p><strong>Empresa:</strong> @Empresa</p>
+    }
+</div>
+
+<form asp-action="Delete" >
+    <input type="hidden" name="id" value="@Model.Id" /> @*Pega o Id do Usuário*@
+    <input type="hidden" name="tipo" value="@(Model is NDD.Models.Cliente ? "Cliente" : "Gestor")" /> @*Pega o Tipo do Usuário*@
+    <button type="submit" class="btn btn-danger">Sim, Excluir</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

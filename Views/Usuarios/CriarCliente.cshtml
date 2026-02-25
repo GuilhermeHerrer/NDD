@@ -1,0 +1,43 @@
+﻿@model NDD.Models.Cliente;
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="card-title mb-2 fs-1"> Cadastrar Cliente</h4>
+        </div>
+        <div class="card-body p-3">
+            <form asp-action="CriarCliente" method="post">
+                <div class="row">
+                    <div class="form-group col-md-6 mb-3">
+                        <label asp-for="Nome"></label>
+                        <input asp-for="Nome" class="form-control" />
+                    </div>
+                    <div class="form-group col-md-6 mb-3">
+                        <label asp-for="Email"></label>
+                        <input asp-for="Email" class="form-control" />
+                    </div>
+                    <div class="form-group col-md-6 mb-3">
+                        <label asp-for="Senha"></label>
+                        <input asp-for="Senha" class="form-control" />
+                    </div>
+                    <div class="form-group col-md-3 mb-3">
+                        <label asp-for="DataNascimento"></label>
+                        <input asp-for="DataNascimento" class="form-control" />
+                    </div>
+                    <div class="form-group col-md-3 mb-3">
+                        <label asp-for="PlanoPagamento"></label>    
+                        <select asp-for="PlanoPagamento"
+                                asp-items="Html.GetEnumSelectList<TipoPlano>()"
+                                class="form-control">
+                            <option value="">-- Selecione o Plano --</option>
+                        </select>
+                    </div>
+                    <div class="form-group mt-2">
+                        <button type="submit" class="btn btn-primary">Salvar Cliente</button>
+                        <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

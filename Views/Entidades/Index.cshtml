@@ -1,0 +1,71 @@
+﻿@model (IEnumerable<NDD.Models.Empresa> Empresas, IEnumerable<NDD.Models.TerceiroSetor> TerceiroSetores );
+
+<h1>Lista de Terceiro Setor</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TerceiroSetores.First().Nome)
+            </th>
+             <th>
+                @Html.DisplayNameFor(model => model.TerceiroSetores.First().CNPJ)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TerceiroSetores.First().RazaoSocial)
+            </th>
+            <th> Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var terceiroSetor in Model.TerceiroSetores)
+        {
+            <tr>
+                <td>@terceiroSetor.Nome</td>
+                <td>@terceiroSetor.CNPJ</td>
+                <td>@terceiroSetor.RazaoSocial</td>
+                <td>
+                    <a asp-action="EditarTerceiroSetor" asp-route-id="@terceiroSetor.Id" class="btn btn-sm btn-warning">Editar Terceiro Setor</a>
+                    <a asp-action="Delete" asp-route-id="@terceiroSetor.Id" asp-route-tipo="TerceiroSetor" class="btn btn-sm btn-warning">Excluir Terceiro Setor</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h1>Lista de Empresas</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Empresas.First().CNPJ)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Empresas.First().RazaoSocial)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Empresas.First().RamoAtuacao)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Empresas.First().ISS)
+            </th>
+            <th> Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var empresa in Model.Empresas)
+        {
+            <tr>
+                <td>@empresa.CNPJ</td>
+                <td>@empresa.RazaoSocial</td>
+                <td>@empresa.RamoAtuacao</td>
+                <td>@empresa.ISS</td>
+                <td>
+                    <a asp-action="EditarEmpresa" asp-route-id="@empresa.Id" class="btn btn-sm btn-warning">Editar Empresa</a>
+                    <a asp-action="Delete" asp-route-id="@empresa.Id" asp-route-tipo="Empresa" class="btn btn-sm btn-warning">Excluir Empresa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
